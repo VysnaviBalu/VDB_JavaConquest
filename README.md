@@ -1,113 +1,160 @@
 # VDB_JavaConquest
 
-Java hands-on repo — built one concept at a time, each one taken through
-two levels of implementation to bridge the gap between tutorial code and
-production-level Java.
+A hands-on Java repo, built one concept at a time. Core OOP topics are written
+twice, first as tutorial code and then rebuilt with production practices, to
+show the gap between "it works" and "I'd ship it".
 
-## Learning Methodology
+> **Status:** core Java complete. Generics, streams and lambdas are next.
+> Enterprise-level work (Spring, testing, microservices) lives in the companion repos below.
 
-Every concept in this repo (inheritance, polymorphism, encapsulation,
-arithmetic operations, etc.) is implemented at two increasing levels of rigor:
+## How to read this repo
 
-### 🟢 `local/` — Tutorial Level
-The first pass. A simple, working implementation focused purely on
-understanding the core language concept — no validation, no error handling,
-no external dependencies. This is "does the concept make sense" code.
+1. Open a `production/` folder to see the improved version.
+2. Compare it with the matching `local/` folder to see what changed and why.
+3. Topics without a `local/production` split are single-level exercises (listed below).
 
-### 🟡 `production/` — Production Level
-The same concept, rebuilt with real-world software practices:
-- Input validation and proper exception handling
-- Encapsulation (private final fields, controlled access)
-- Immutability and defensive copying (final fields, copy mutable inputs, unmodifiable outputs)
+## Learning approach
+
+Tutorials teach syntax. They rarely show why a senior engineer's code looks
+different from a beginner's for the same problem. For core OOP topics, each
+concept is implemented at two levels:
+
+### 🟢 `local/`: tutorial level
+The first pass, as taught. Simple and working, focused on understanding the concept.
+Little validation and no error handling.
+
+### 🟡 `production/`: production level
+The same concept rebuilt with real-world practices, applied where they fit:
+
+- Input validation and meaningful exceptions (with the cause preserved)
+- Encapsulation: private final fields, controlled access
+- Immutability and defensive copying
 - SLF4J logging instead of `System.out.println`
-- Meaningful method design instead of static demo methods
-- No framework dependencies — plain, clean Java(Lombok appears only in the Classes & Objects comparison)
-- Time/space complexity noted on non-trivial methods (loops, copies, searches, sorting)
-- Correct `equals`/`hashCode` for domain objects, consistent with each other
+- Correct, consistent `equals` and `hashCode`
+- `BigDecimal` for money and `java.time` for dates
+- Time and space complexity noted on non-trivial methods
+- Plain Java: no framework dependencies (Lombok appears only in the Classes & Objects comparison)
 
-## Why this structure
+## Topics
 
-Tutorials teach syntax. They rarely teach why a senior engineer's code
-looks different from a beginner's for the exact same problem. Rebuilding
-every concept twice — through local → production — closes that gap in
-stages: first correctness and understanding, then real-world practices
-and validation.
-
-Each concept's folders are accompanied by a short per-concept `README.md`
-— one paragraph per level explaining *why* that level added what it added,
-not just what changed. The point is to make the progression legible to a
-reviewer skimming the repo, not just to someone reading every line.
-
-## Topics covered so far
+### Built at two levels (local → production)
 
 | Topic | Local | Production |
 |---|---|---|
-| Arithmetic Operations | ✅ | ✅ |
+| Arithmetic operations | ✅ | ✅ |
 | Encapsulation | ✅ | ✅ |
-| Single Inheritance | ✅ | ✅ |
-| Multi-level Inheritance | ✅ | ✅ |
-| Heirarchial Inheritance | ✅ | ✅ |
-| Polymorphism (Overloading) | ✅ | ✅ |
+| Abstraction | | ✅ |
+| Single inheritance | ✅ | ✅ |
+| Multi-level inheritance | | ✅ |
+| Hierarchical inheritance | ✅ | ✅ |
+| Polymorphism (overloading) | ✅ | ✅ |
+| Exception handling | ✅ | ✅ |
 
-*(Table updated as new concepts are added.)*
+### Single-level exercises
 
-## Learning Roadmap
+| Package | Topic | Highlights |
+|---|---|---|
+| `interfaceimplementation` | Interfaces, Builder | Report exporters (CSV, JSON, text) behind one interface |
+| `keywords` | `static`, `this`, `final`, `super` | Library book catalog, static factory, utility class |
+| `scanner` | Input parsing | Console expense tracker, `BigDecimal` |
+| `strings`, `predefinedclasses` | `String`, wrappers, regex | `TextUtils` |
+| `readwritefiles` | File I/O | `java.nio.file` vs. `java.io.File` |
+| `collections` | Collections | List, Set, Map, Queue |
+| `threads` | Concurrency basics | `Thread`, `Runnable`, `synchronized`, `join` |
+| `socket` | Networking | TCP, UDP, chat app (sockets + threads + AWT) |
+| `eventdriven` | Events | AWT/Swing listeners, calculator |
+| `inheritance.composition` | Composition vs. inheritance | `Car` and `Engine` |
+| `realworld` | Design in practice | Immutable classes, Builder, records, Lombok, `equals`/`hashCode`, Strategy pattern |
 
-Alongside the concept-by-concept work above, this repo follows a roadmap that
-looks past basic syntax and focuses on architectural design patterns, data
-structure efficiency, concurrency, memory optimization, and enterprise
-scalability. Each step is worked through in code, committed to this repo, and
-marked complete here only when the code is pushed.
+### Featured example: Library service
+`exceptionhandling/production` shows how the ideas combine: custom checked and
+unchecked exceptions, validation before state changes, an injectable `Clock`
+for testable dates, `Optional` lookups, `BigDecimal` fines and a receipt.
 
-**Status key:** ✅ Completed · ⬜ Planned
+## Design principles practiced
 
-### 🏛️ Module 1: Structural Foundations & Clean Code
+- **Composition over inheritance** and constructor injection
+- **Program to interfaces** so new implementations need no changes to callers
+- **Immutability** with records, `final` fields and builders
+- **Fail fast** with validation, and keep the original exception as the cause
+- **Strategy pattern** replacing nested `if-else` chains
+
+## Learning roadmap
+
+**Status:** ✅ Completed · 🟨 In progress · ⬜ Planned.
+A step is marked ✅ only when its code is pushed.
+
+### 🏛️ Module 1: Structural foundations and clean code
 
 | Step | Topic | Focus | Status |
 |---|---|---|---|
-| 1 | Classes & Objects | Immutability, Builder vs. Records vs. Beans, Defensive Copying, Stack vs. Heap, `equals`/`hashCode` contract | ✅ |
-| 2 | Conditionals & the Strategy Pattern | Eliminating nested `if-else` blocks, Open/Closed Principle, Map-based routing, polymorphic execution | ⬜ |
-| 3 | Inheritance vs. Composition | The Fragile Base Class problem, tight vs. loose coupling, interface-driven design, Dependency Injection concepts | ⬜ |
+| 1 | Classes and objects | Immutability, Builder vs. records vs. beans, defensive copying, `equals`/`hashCode` | ✅ |
+| 2 | Conditionals and Strategy | Removing nested `if-else`, Open/Closed principle, polymorphic execution | ✅ |
+| 3 | Inheritance vs. composition | Fragile base class, tight vs. loose coupling, interface-driven design, DI concepts | 🟨 |
 
-### ⚙️ Module 2: Data, Memory, and Streams
-
-| Step | Topic | Focus | Status |
-|---|---|---|---|
-| 4 | Collections Framework & Thread Safety | List/Map/Set under the hood, fail-fast vs. fail-safe iterators, concurrent collections like `ConcurrentHashMap`, memory footprints | ⬜ |
-| 5 | Functional Programming & Streams API | Lambda expressions, lazy evaluation, primitive vs. object streams, debugging streams | ⬜ |
-| 6 | Advanced Exception Handling & Resource Management | Checked vs. unchecked exceptions, custom domain exceptions, try-with-resources, preventing resource leaks | ⬜ |
-
-### 🚀 Module 3: Advanced Architecture & Concurrency
+### ⚙️ Module 2: Data, memory and streams
 
 | Step | Topic | Focus | Status |
 |---|---|---|---|
-| 7 | Generics & Metaprogramming | Type erasure, wildcards `<? extends T>` vs `<? super T>`, Reflection API, custom annotations | ⬜ |
-| 8 | Multithreading, Concurrency & Virtual Threads | Java Memory Model, `synchronized` vs. locks, `CompletableFuture`, Java 21+ virtual threads (Project Loom) | ⬜ |
-| 9 | Memory Management & GC Tuning | G1GC and ZGC, finding memory leaks, heap dumps, allocation profiling | ⬜ |
+| 4 | Collections and thread safety | List/Map/Set internals, fail-fast iterators, `ConcurrentHashMap` | 🟨 |
+| 5 | Functional programming and streams | Lambdas, lazy evaluation, primitive streams | ⬜ |
+| 6 | Exceptions and resource management | Checked vs. unchecked, custom exceptions, try-with-resources | 🟨 |
 
-### 🌐 Module 4: Enterprise Scale
+### 🚀 Module 3: Advanced architecture and concurrency
 
 | Step | Topic | Focus | Status |
 |---|---|---|---|
-| 10 | I/O, JDBC & Scaling | File I/O vs. NIO, pagination, database streaming over open cursors, distributed caching integration | ⬜ |
+| 7 | Generics | Type erasure, wildcards, reflection, annotations | ⬜ |
+| 8 | Concurrency and virtual threads | Java Memory Model, locks, `CompletableFuture`, virtual threads (Java 21) | 🟨 |
+| 9 | Memory management and GC | G1/ZGC, heap dumps, leak detection | ⬜ |
 
-> The roadmap is a plan, not a record of what is already done. Only steps
-> marked ✅ have code in this repo.
+### 🌐 Module 4: Enterprise scale
 
-## Stack
+| Step | Topic | Focus | Status |
+|---|---|---|---|
+| 10 | I/O, JDBC and scaling | NIO, pagination, streaming from the database | 🟨 |
 
-- Java 18
+## Known improvements
+
+- More unit tests. One test exists so far (`ArithmeticOperationsTest`); JUnit and Mockito continue in the Spring repo.
+- Replace remaining `System.out` calls with SLF4J logging in single-level exercises.
+- Tutorial-level code (threads, sockets chat, AWT calculator) is intentionally left unpolished.
+
+## Run it
+
+**Requirements:** Java 21, Maven.
+
+```bash
+git clone https://github.com/<your-username>/VDB_JavaConquest.git
+cd VDB_JavaConquest
+mvn compile
+```
+
+Open the project in IntelliJ and run any class that has a `main` method.
+Tests: `mvn test`.
+
+Some file exercises read `Example.txt` at the project root.
+
+## Tech stack
+
+- Java 21
 - Maven
+- SLF4J + Logback
+- JUnit 5
 
-## Companion Repos
+## Companion repos
 
 | Repo | Purpose | Level |
-|------|---------|-------|
-| [VDB_DSAConquest](#) | DSA & LeetCode practice | — |
-| [VDB_SpringConquest](#) | Spring Boot + JUnit + Mockito | 🔴 Enterprise |
-| [VDB_MicroservicesConquest](#) | Microservices + Observability | ⚫ Platform |
+|---|---|---|
+| [VDB_DSAConquest](https://github.com/<your-username>/VDB_DSAConquest) | DSA and LeetCode practice, grouped by pattern | n/a |
+| [VDB_SpringConquest](https://github.com/<your-username>/VDB_SpringConquest) | Spring Boot, JUnit, Mockito | 🔴 Enterprise |
+| [VDB_MicroservicesConquest](https://github.com/<your-username>/VDB_MicroservicesConquest) | Microservices, observability, Docker | ⚫ Platform |
 
-> Enterprise and Platform level implementations are built as part of the
-> Spring Boot and Microservices companion repos respectively, where
-> framework dependencies, testing infrastructure and distributed concerns
-> are first-class concerns rather than additions to a plain Java concept.
+Enterprise and platform concerns (frameworks, testing infrastructure, distributed
+systems) are built in the companion repos, where they are first-class concerns
+rather than add-ons to a plain Java concept.
+
+## About
+
+Built by <your Vysnavi Devi Balu> as a structured path from Java fundamentals toward
+production backend engineering.
