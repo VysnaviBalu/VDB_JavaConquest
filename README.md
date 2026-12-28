@@ -125,7 +125,7 @@ A step is marked ✅ only when its code is pushed.
 **Requirements:** Java 21, Maven.
 
 ```bash
-git clone https://github.com/<your-username>/VDB_JavaConquest.git
+git clone https://github.com/VysnaviBalu/VDB_JavaConquest.git
 cd VDB_JavaConquest
 mvn compile
 ```
@@ -156,5 +156,5 @@ rather than add-ons to a plain Java concept.
 
 ## About
 
-Built by <your Vysnavi Devi Balu> as a structured path from Java fundamentals toward
+Built by Vysnavi Devi Balu as a structured path from Java fundamentals toward
 production backend engineering.
